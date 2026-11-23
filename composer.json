@@ -14,7 +14,7 @@
         }
     },
     "require": {
-        "sigmaphp/sigmaphp-core": "*"
+        "sigmaphp/sigmaphp-core": "^0.4"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.5"
@@ -23,7 +23,7 @@
         "post-create-project-cmd": [
             "php -r \"copy('.env.example', '.env');\"",
             "php -r \"copy('phpunit.xml.dist', 'phpunit.xml');\"",
-            "bin/sigma-cli create:secret-key"
+            "bin/sigma-cli create:secret"
         ],
         "test": [
             "Composer\\Config::disableProcessTimeout",

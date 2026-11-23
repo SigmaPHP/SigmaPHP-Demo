@@ -18,7 +18,7 @@ class MainController extends BaseController
     public function index(Request $request)
     {
         $postModel = new Post();
-        $posts = array_slice($postModel->all(), 0, 6);
+        $posts = $postModel->all()->take(6);
         
         return $this->render('pages.home', compact('posts'));
     }

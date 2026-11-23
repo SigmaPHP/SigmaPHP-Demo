@@ -40,12 +40,11 @@ class PostController extends BaseController
         $result = $this->postModel->where('user_id', '=', 
             $this->cookie()->get('user_id'))->all();
 
-        $posts = array_slice(
-            $result,
-            ($page - 1) * (int) self::PER_PAGE, 
+        $posts = $result->slice(
+            ($page - 1) * (int) self::PER_PAGE,
             (int) self::PER_PAGE
-        );
-        
+        )->all();
+
         $pagesCount = ceil(count($result) / (int) self::PER_PAGE);
         $url = 'posts.index';
 

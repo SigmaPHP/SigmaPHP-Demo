@@ -45,12 +45,11 @@ class BlogController extends BaseController
      */
     public function index(Request $request, $page = 1)
     {
-        $posts = array_slice(
-            $this->postModel->all(),
-            ($page - 1) * (int) self::PER_PAGE, 
+        $posts = $this->postModel->all()->slice(
+            ($page - 1) * (int) self::PER_PAGE,
             (int) self::PER_PAGE
-        );
-        
+        )->all();
+
         $pagesCount = ceil($this->postModel->count() / (int) self::PER_PAGE);
         $url = 'blog.index';
 
@@ -77,11 +76,10 @@ class BlogController extends BaseController
 
         $result = $this->postModel->where('title', 'like', "%$keyword%")->all();
 
-        $posts = array_slice(
-            $result,
-            ($page - 1) * (int) self::PER_PAGE, 
+        $posts = $result->slice(
+            ($page - 1) * (int) self::PER_PAGE,
             (int) self::PER_PAGE
-        );
+        )->all();
         
         $pagesCount = ceil(count($result) / (int) self::PER_PAGE);
         $url = 'blog.index';
@@ -109,7 +107,7 @@ class BlogController extends BaseController
 
         $comments = $this->commentModel
             ->where('post_id', '=', $post->id)
-            ->all();
+            ->all()->all();
 
         return $this->render(
             'pages.blog.show', 
