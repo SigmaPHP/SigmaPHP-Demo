@@ -5,20 +5,30 @@
 {% block 'content' %}
 
 <div class="row g-4">
-    {% for $post in $posts %}
-    <div class="col-md-12 col-lg-12">
-        <div class="card shadow-sm border-light" data-bs-theme="dark">
-            <div class="card-body">
-                <h5 class="card-title">{{ $post->title }}</h5>
-                <p>{{ $post->summary }}</p>
-                <p><small class="text-muted">Date: {{ $post->created_at }} | Comments: {{ $post->comments_count }} | Author: {{$post->author_name}}</small></p>
-                <a href="{{ url('blog.show', ['id' => $post->id]) }}" class="btn btn-primary btn-sm">
-                    <i class="bi bi-arrow-right me-2"></i>Read More
-                </a>
+    {% if (!empty($posts))%}
+        {% for $post in $posts %}
+        <div class="col-md-12 col-lg-12">
+            <div class="card shadow-sm border-light" data-bs-theme="dark">
+                <div class="card-body">
+                    <h5 class="card-title">{{ $post->title }}</h5>
+                    <p>{{ $post->summary }}</p>
+                    <p><small class="text-muted">Date: {{ $post->created_at }} | Comments: {{ $post->comments_count }} | Author: {{$post->author_name}}</small></p>
+                    <a href="{{ url('blog.show', ['id' => $post->id]) }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-arrow-right me-2"></i>Read More
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-    {% end_for %}
+        {% end_for %}
+    {% else %}
+        <h2 class="justify-content-center text-center mb-4 text-primary fw-bold">
+        {% if (!empty($keyword)) %}
+            No search results were found!
+        {% else %}
+            No posts yet, coming soon!
+        {% end_if %}
+        </h2>
+    {% end_if %}
 </div>
 
 {% if ($pagesCount > 1) %}

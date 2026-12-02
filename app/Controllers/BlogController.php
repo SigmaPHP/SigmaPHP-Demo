@@ -45,6 +45,11 @@ class BlogController extends BaseController
      */
     public function index(Request $request, $page = 1)
     {
+        // if invalid page number, go home
+        if (!is_numeric($page)) {
+            return $this->route('home');
+        }
+
         $posts = $this->postModel->all()->slice(
             ($page - 1) * (int) self::PER_PAGE,
             (int) self::PER_PAGE
@@ -74,6 +79,11 @@ class BlogController extends BaseController
         // prevent XSS
         $keyword = htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8');
 
+        // if invalid search keyword or page number, just go home
+        if (empty($keyword) || !is_numeric($page)) {
+            return $this->route('home');
+        }
+
         $result = $this->postModel->where('title', 'like', "%$keyword%")->all();
 
         $posts = $result->slice(
@@ -83,7 +93,7 @@ class BlogController extends BaseController
         
         $pagesCount = ceil(count($result) / (int) self::PER_PAGE);
         $url = 'blog.index';
-
+        
         return $this->render(
             'pages.blog.index', 
             compact('posts', 'page', 'pagesCount', 'keyword', 'url')

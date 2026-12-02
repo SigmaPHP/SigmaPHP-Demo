@@ -33,7 +33,11 @@ const searchButton = document.getElementById('search-btn');
 const searchText = document.getElementById('search-text');
 
 function searchHandler() { 
-    window.location.href = '/blog/search/' + searchText.value;
+    if (!searchText.value) {
+        return;
+    }
+
+    window.location.href = '/blog/search/' + searchText.value.trim() + '/1';
 }
 
 searchButton.addEventListener('click', searchHandler);

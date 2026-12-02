@@ -51,7 +51,7 @@ return [
             ],
             [
                 'name' => 'search',
-                'path' => 'search/{keyword}/{page?}',
+                'path' => 'search/{keyword}/{page}',
                 'method' => 'get',
                 'action' => 'search'
             ],
