@@ -83,7 +83,7 @@ class AuthController extends BaseController
                 $rememberMe == 'on' ? $oneWeekInterval : $oneDayInterval
             );
 
-            $this->route('home');
+            return $this->route('home');
         }
 
         $this->flash('error', 'Invalid username or password.');
@@ -161,6 +161,6 @@ class AuthController extends BaseController
         // create new user session (valid for one day !)
         $this->authService->createUserSession($newUser, 3600);
 
-        $this->route('home');
+        return $this->route('home');
     }
 }
